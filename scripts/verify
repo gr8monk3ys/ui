@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Fast gate that Claude Code runs before a session can finish: `bun run check`
+# minus the Next.js build, i.e. lint, typecheck, depcruise, the unit tests and
+# the registry freshness check (`registry:build`, then no diff under public/r).
+# The full check before a PR is still `bun run check`; CI adds `smoke` and e2e.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+bun install --frozen-lockfile
+bun run lint
+bun run typecheck
+bun run depcruise
+bun run test
+bun run registry:build
+git diff --exit-code public/r
