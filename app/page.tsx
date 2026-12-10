@@ -3,6 +3,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { SITE_DESCRIPTION, homeJsonLd, pageMetadata } from "@/components/gallery/seo";
 import { Section, SectionHeader } from "@/components/ui/section";
 
 const COLOR_TOKENS = [
@@ -18,9 +19,12 @@ const TYPE_SCALE = [
   { cls: "text-subsection", label: "text-subsection" },
 ] as const;
 
+export const metadata = pageMetadata("/", undefined, SITE_DESCRIPTION);
+
 export default function Home() {
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }} />
       <Section size="default" padding="default">
         <p className="label-mono mb-4">GR8MONK3YS — IDENTITY REGISTRY</p>
         <h1 className="text-display">Warm Paper, Forest Green, Gallery Language.</h1>

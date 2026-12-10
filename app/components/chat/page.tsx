@@ -1,6 +1,9 @@
+import { categoryMetadata } from "@/components/gallery/seo";
 import { BreadcrumbNav } from "@/components/patterns/breadcrumb-nav";
 import { Section, SectionHeader } from "@/components/ui/section";
 import { ChatDemos } from "./demos";
+
+export const metadata = categoryMetadata("chat");
 
 export default function ChatPage() {
   return (

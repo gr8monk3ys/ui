@@ -1,12 +1,19 @@
 import { DemoBlock } from "@/components/gallery/demo-block";
 import { InstallCommand } from "@/components/gallery/install-command";
 import { NoPreviewCard } from "@/components/gallery/no-preview-card";
+import { pageMetadata } from "@/components/gallery/seo";
 import { ActiveNavLink } from "@/components/patterns/active-nav-link";
 import { BreadcrumbNav } from "@/components/patterns/breadcrumb-nav";
 import { Reveal } from "@/components/patterns/reveal";
 import { ScrollToTop } from "@/components/patterns/scroll-to-top";
 import { Section, SectionHeader } from "@/components/ui/section";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+
+export const metadata = pageMetadata(
+  "/patterns",
+  "Patterns & foundations",
+  "The lscaturchio UI theme, its tokens and fonts, plus the behaviours built on it (active nav links, reveal on scroll, scroll to top, theme toggle) and the hook they share.",
+);
 
 export default function PatternsPage() {
   return (
