@@ -2,12 +2,17 @@ import type { Metadata, Viewport } from "next";
 import { ThemeProvider } from "next-themes";
 import { SiteFooter } from "@/components/gallery/site-footer";
 import { SiteHeader } from "@/components/gallery/site-header";
+import { OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/components/gallery/seo";
 import { fontVariables } from "@/registry/theme/fonts";
 import "./globals.css";
 
+// Pages set their own title, description, canonical and og:url (pageMetadata in components/gallery/seo.ts).
 export const metadata: Metadata = {
-  title: "UI — identity registry",
-  description: "The lscaturchio identity as a reusable shadcn registry.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: `${SITE_NAME}: the identity registry for shadcn/ui`, template: `%s · ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  openGraph: { type: "website", siteName: SITE_NAME, images: [OG_IMAGE] },
+  twitter: { card: "summary_large_image", images: [OG_IMAGE] },
 };
 
 // Browser chrome matches the page background (identity.css --background:

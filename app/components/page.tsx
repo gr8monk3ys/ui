@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { CATALOG_COMPONENTS, CATEGORIES } from "@/components/gallery/catalog";
 import { DemoHeadingLevelProvider } from "@/components/gallery/demo-block";
+import { pageMetadata } from "@/components/gallery/seo";
 import { Section, SectionHeader } from "@/components/ui/section";
 
 import { ChatDemos } from "./chat/demos";
@@ -11,6 +12,12 @@ import { FormsDemos } from "./forms/demos";
 import { LayoutDemos } from "./layout/demos";
 import { NavigationDemos } from "./navigation/demos";
 import { OverlaysDemos } from "./overlays/demos";
+
+export const metadata = pageMetadata(
+  "/components",
+  "Components",
+  `The full lscaturchio UI catalog: ${CATALOG_COMPONENTS} shadcn/ui components across ${CATEGORIES.length} categories, every one running live with the npx shadcn add line that installs it.`,
+);
 
 /** Category slug → the gallery that renders it. Every category has one. */
 const GALLERIES = {
