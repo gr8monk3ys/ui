@@ -14,7 +14,11 @@ them every time, not only when one happens to trigger:
   `/impeccable critique` or `/impeccable audit` on it before you're done.
 - **Ponytail** is always on: the simplest code that works, no unrequested
   abstractions or dependencies. Run `ponytail-review` on the diff before
-  opening a PR and cut what the task didn't need.
+  opening a PR and cut what the task didn't need. Simplest correct fix at the
+  root cause, not the smallest diff.
+- **Corrections become checks:** a mistake corrected twice becomes a lint,
+  type or test whose error names the fix; delete the prose once it lands.
+  `scripts/agent_ratchet.py` fails any new suppression or uncited TODO.
 - **Plan first:** anything bigger than a quick fix starts as a one-page plan
   in `docs/plans/` (skill `plan-first`), then a fresh context builds from it.
 - **Prove it:** a failing test first, `./scripts/verify` green, and the change
@@ -49,16 +53,8 @@ The five canonical roles, label string equal to role name. See `docs/agents/tria
 
 Single-context: `GLOSSARY.md` + `docs/adr/` at the repo root. See `docs/agents/domain.md`.
 
-<!-- BEGIN:nextjs-agent-rules -->
-
-# This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
+@AGENTS.md
 
 ## Checks
 
-Run `bun run check` before pushing; it is the same set CI runs, minus `smoke` and `test:e2e`. Dependency boundaries live in `.dependency-cruiser.cjs`. Domain terms are in `GLOSSARY.md`; decisions in `docs/adr/`.
+Run `bun run check` before pushing; it is the same set CI runs, minus `smoke` and `test:e2e`. Dependency boundaries live in `.dependency-cruiser.cjs`.
