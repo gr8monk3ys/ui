@@ -13,7 +13,7 @@
     "lint": "eslint .",
     "depcruise": "depcruise app components hooks lib tests scripts --config",
     "test:e2e": "playwright test",
-    "check": "bun run lint && bun run typecheck && bun run depcruise && bun run test && bun run registry:build && git diff --exit-code public/r && bun run build",
+    "check": "python3 scripts/agent_ratchet.py && bun run lint && bun run typecheck && bun run depcruise && bun run test && bun run registry:build && git diff --exit-code public/r && bun run build",
     "prepare": "simple-git-hooks"
   },
   "dependencies": {
