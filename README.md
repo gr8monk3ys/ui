@@ -1,6 +1,6 @@
 # ui
 
-The shared look of my apps as a shadcn registry: one theme, 67 components and a hook, copied into your project as source. Nothing to depend on at runtime.
+The shared look of my apps as a shadcn registry: one theme, 67 components and a hook, copied into your project as source. Nothing to depend on at runtime. Look through it at [ui.lscaturchio.xyz](https://ui.lscaturchio.xyz).
 
 ![Theme sheet, light and dark: a heading in hand-drawn lettering, twelve colour tokens from warm paper to forest green, and two buttons](docs/theme.webp)
 
@@ -21,13 +21,10 @@ The focus ring and the whole radius scale follow from those. Everything else sta
 
 ## Install
 
-> [!NOTE]
-> The registry's own address, `ui.lscaturchio.xyz`, was not serving on 30 December 2026. The commands below read the same files from GitHub.
-
 Start with the theme, in a project that already uses Tailwind 4 and shadcn:
 
 ```bash
-npx shadcn@latest add https://raw.githubusercontent.com/gr8monk3ys/ui/main/public/r/theme.json
+npx shadcn@latest add https://ui.lscaturchio.xyz/r/theme.json
 ```
 
 Import it:
@@ -50,23 +47,16 @@ A registry cannot ship a font file, so copy the handwriting yourself. Until you 
 ```bash
 mkdir -p public/fonts
 curl -o public/fonts/LorenzoHand-Bold.woff2 \
-  https://raw.githubusercontent.com/gr8monk3ys/ui/main/public/fonts/LorenzoHand-Bold.woff2
+  https://ui.lscaturchio.xyz/fonts/LorenzoHand-Bold.woff2
 ```
 
 Then add any component:
 
 ```bash
 npx shadcn@latest add \
-  https://raw.githubusercontent.com/gr8monk3ys/ui/main/public/r/button.json \
-  https://raw.githubusercontent.com/gr8monk3ys/ui/main/public/r/card.json
+  https://ui.lscaturchio.xyz/r/button.json \
+  https://ui.lscaturchio.xyz/r/card.json
 ```
-
-<details>
-<summary>Seventeen items that need the registry's own address</summary>
-
-These pull in other items by their `ui.lscaturchio.xyz` URL, so they will not install while it is down: `alert-dialog` `attachment` `button-group` `calendar` `carousel` `chart` `combobox` `command` `dialog` `field` `form` `input-group` `item` `message-scroller` `pagination` `sidebar` `toggle-group`.
-
-</details>
 
 ## What is in it
 
